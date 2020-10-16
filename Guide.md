@@ -53,7 +53,7 @@ Raw_table  | table
 #### `Init_Metatable["ValueName"]`
 
 <b> Description </b>  
-This is a special indexation, by indexing anything that's below the Init_Metatable it will return the value of the given ValueName. Examples can be found [here](https://github.com/VoidedBlades/Smart-Tables/wiki/Guide/_edit#creation--instantiation)
+This is a special indexation, by indexing anything that's below the Init_Metatable it will return the value of the given ValueName. Examples can be found [here](https://github.com/VoidedBlades/Smart-Tables/wiki/Guide#creation--instantiation)
 
 ## Creation & Instantiation 
 in order to require and create a smart table simply follow the next couple steps
