@@ -3,3 +3,69 @@ Getting this module isn't really the most challenging. There are several ways yo
 1. Copy and pasting the code from [here](https://github.com/VoidedBlades/Smart-Tables/blob/main/SmartTables.Lua)
 2. Pulling the github repo (in case you work in Visual Studio Code) and using it as any other normal module
 3. Obtaining the freemodel which can be acquired [here](https://www.roblox.com/library/5681185457/SmartTables)
+
+## Functionality Documentation
+
+####  `Module.new(<Table> target, <string> reference name, <boolean> shared)`
+
+<b> Description </b>  
+This creates a new smart table allowing for quick searching through it.
+
+<b> Variables </b>  
+Variable name | Type | Description
+-----------| --------- | ---------
+target | table | The template of which the smart table will take the base from to create a more easier to use table functionality
+reference name | string | This is an optional variable, if left empty it will default to a randomly generated string. only really applies to when the table is shared
+shared | boolean | this boolean defaults to false, if set to true other scripts of the same permission layer can access the storage to modify or read the table (server on itself or client on itself)
+
+<b> Returns </b>  
+Variable name | Type | Description
+-----------| --------- | ---------
+functionality Metatable | table | Can be used to have simplistic control over your table.
+
+----
+
+## Creation & Instantiation 
+in order to require and create a smart table simply follow the next couple steps
+```lua
+local SmartTables = require("SmartTableLocation") -- replace "SmartTableLocation" with the hierarchy reference to the table
+local Table = SmartTables.new({
+    Table445 = {
+        Table21 = {
+            Table2 = {
+                Table3 = {
+                    Meh = {
+                        TargetTable = {
+                            Table5 = {
+                                Secondary = {
+                                    Value = 256
+                                }
+                            }
+                        },
+                    }
+                }
+            }
+        };
+        Table45 = {
+            Value = 7;
+        };
+        {
+            Value23 = 2;
+        }
+    }
+})
+```
+
+That's all there is to creating it, you use it like a normal table but easier. to get to the variable `Value` you can easily just do
+```lua
+local ValueReference = Table.Value
+```
+
+But what about multiple variables with different parent tables BUT with the same name? it would just pick the wrong one right? well in the example above it would pick the first one it could find that matches the criteria. However you can go to the desired value in any way you'd like. for example;
+```lua
+local ValueReference = Table.Secondary.Value 
+```
+or
+```lua
+local ValueReference = Table.Table45.Value
+```
