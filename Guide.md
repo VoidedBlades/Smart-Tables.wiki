@@ -21,7 +21,7 @@ shared | boolean | this boolean defaults to false, if set to true other scripts 
 <b> Returns </b>  
 Variable name | Type | Description
 -----------| --------- | ---------
-Init_Metatable | table | Can be used to have simplistic control over your table.
+Init_Metatable | Metatable | Can be used to have simplistic control over your table.
 
 ####  `SmartTables.GetTable(<string> Name)`
 
@@ -36,11 +36,11 @@ Name | string | The name of one of the shared smart tables.
 <b> Returns </b>  
 Variable name | Type | Description
 -----------| --------- | ---------
-Init_Metatable  | table | Can be used to have simplistic control over your table.
+Init_Metatable  | Metatable | Can be used to have simplistic control over your table.
 
 -----
 
-#### `Init_Metatable.GetRaw()`
+#### `Init_Metatable:GetRaw()`
 
 <b> Description </b>  
 Returns the raw table from the point entry. In this case the full table without any metatables inserted.
@@ -50,10 +50,42 @@ Variable name | Type
 -----------| --------- 
 Raw_table  | table 
 
+#### `Init_Metatable:Dispose()`
+
+<b> Description </b>  
+Disposes the full smart table. An empty table will remain on the initial smart table's variable, that variable would need to be manually disposed by setting it to nil (or simply by doing `Init_Metatable = Init_Metatable:Dispose()`)
+
 #### `Init_Metatable["ValueName"]`
 
 <b> Description </b>  
-This is a special indexation, by indexing anything that's below the Init_Metatable it will return the value of the given ValueName. Examples can be found [here](https://github.com/VoidedBlades/Smart-Tables/wiki/Guide#creation--instantiation)
+This is a special indexation, by indexing anything that's below the Init_Metatable it will return the value of the given ValueName. Examples can be found [here](https://github.com/VoidedBlades/Smart-Tables/wiki/Guide#creation--instantiation). It's basically a recursive search.
+
+<b> Returns </b>  
+Variable name | Type | Description
+-----------| --------- | ---------
+PostInit_Metatable  | Metatable | similar to **Init_Metatable** but with some limitations
+
+----
+
+#### `PostInit_Metatable:GetRaw()`
+
+<b> Description </b>  
+Returns the raw table from the point entry. In this case taking the table segment of this key
+
+<b> Returns </b>  
+Variable name | Type 
+-----------| --------- 
+Raw_table  | table 
+
+#### `PostInit_Metatable["ValueName"]`
+
+<b> Description </b>  
+This is a special indexation, by indexing anything that's below the PostInit_Metatable it will return the value of the given ValueName. Examples can be found [here](https://github.com/VoidedBlades/Smart-Tables/wiki/Guide#creation--instantiation). It's basically a recursive search.
+
+<b> Returns </b>  
+Variable name | Type 
+-----------| --------- | ---------
+PostInit_Metatable  | Metatable 
 
 ## Creation & Instantiation 
 in order to require and create a smart table simply follow the next couple steps
