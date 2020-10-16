@@ -6,10 +6,10 @@ Getting this module isn't really the most challenging. There are several ways yo
 
 ## Functionality Documentation
 
-####  `Module.new(<Table> target, <string> reference name, <boolean> shared)`
+####  `SmartTables.new(<Table> target, <string> reference name, <boolean> shared)`
 
 <b> Description </b>  
-This creates a new smart table allowing for quick searching through it.
+creates a new smart table allowing for quick searching through it.
 
 <b> Variables </b>  
 Variable name | Type | Description
@@ -21,9 +21,25 @@ shared | boolean | this boolean defaults to false, if set to true other scripts 
 <b> Returns </b>  
 Variable name | Type | Description
 -----------| --------- | ---------
-functionality Metatable | table | Can be used to have simplistic control over your table.
+Init_Metatable | table | Can be used to have simplistic control over your table.
 
-----
+####  `SmartTables.GetTable(<string> Name)`
+
+<b> Description </b>  
+Returns the shared smart table that's affiliated with the given name, if any.
+
+<b> Variables </b>  
+Variable name | Type | Description
+-----------| --------- | ---------
+Name | string | The name of one of the shared smart tables.
+
+<b> Returns </b>  
+Variable name | Type | Description
+-----------| --------- | ---------
+Init_Metatable  | table | Can be used to have simplistic control over your table.
+
+-----
+
 
 ## Creation & Instantiation 
 in order to require and create a smart table simply follow the next couple steps
