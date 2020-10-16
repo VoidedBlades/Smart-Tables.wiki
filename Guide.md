@@ -11,7 +11,7 @@ Getting this module isn't really the most challenging. There are several ways yo
 <b> Description </b>  
 creates a new smart table allowing for quick searching through it.
 
-<b> Variables </b>  
+<b> Parameters </b>  
 Variable name | Type | Description
 -----------| --------- | ---------
 target | table | The template of which the smart table will take the base from to create a more easier to use table functionality
@@ -28,7 +28,7 @@ Init_Metatable | table | Can be used to have simplistic control over your table.
 <b> Description </b>  
 Returns the shared smart table that's affiliated with the given name, if any.
 
-<b> Variables </b>  
+<b> Parameters </b>  
 Variable name | Type | Description
 -----------| --------- | ---------
 Name | string | The name of one of the shared smart tables.
@@ -40,6 +40,20 @@ Init_Metatable  | table | Can be used to have simplistic control over your table
 
 -----
 
+#### `Init_Metatable.GetRaw()`
+
+<b> Description </b>  
+Returns the raw table from the point entry. In this case the full table without any metatables inserted.
+
+<b> Returns </b>  
+Variable name | Type 
+-----------| --------- 
+Raw_table  | table 
+
+#### `Init_Metatable["ValueName"]`
+
+<b> Description </b>  
+This is a special indexation, by indexing anything that's below the Init_Metatable it will return the value of the given ValueName. Examples can be found [here](https://github.com/VoidedBlades/Smart-Tables/wiki/Guide/_edit#creation--instantiation)
 
 ## Creation & Instantiation 
 in order to require and create a smart table simply follow the next couple steps
