@@ -36,11 +36,11 @@ Name | string | The name of one of the shared smart tables.
 <b> Returns </b>  
 Variable name | Type | Description
 -----------| --------- | ---------
-Init_Metatable  | Metatable | Can be used to have simplistic control over your table.
+Smart_Metatable | Metatable | Can be used to have simplistic control over your table.
 
 -----
 
-#### `Init_Metatable:GetRaw()`
+#### `Smart_Metatable:GetRaw()`
 
 <b> Description </b>  
 Returns the raw table from the point entry. In this case the full table without any metatables inserted.
@@ -50,7 +50,7 @@ Variable name | Type
 -----------| --------- 
 Raw_table  | table 
 
-#### `Init_Metatable:getn()`
+#### `Smart_Metatable:getn()`
 
 <b> Description </b>  
 Returns the table count (not descendant count) of the table, regardless of if this table is a dictionary, array or a mix. similar to `#Table`
@@ -60,57 +60,27 @@ Variable name | Type
 -----------| --------- 
 Count  | int
 
-#### `Init_Metatable:Dispose()`
+#### `Smart_Metatable:Dispose()`
 
 <b> Description </b>  
 Disposes the full smart table. An empty table will remain on the initial smart table's variable, that variable would need to be manually disposed by setting it to nil (or simply by doing `Init_Metatable = Init_Metatable:Dispose()`)
 
-#### `Init_Metatable["ValueName"]`
+#### `Smart_Metatable["ValueName"]`
 
 <b> Description </b>  
 This is a special indexation, by indexing anything that's below the Init_Metatable it will return the value of the given ValueName. Examples can be found [here](https://github.com/VoidedBlades/Smart-Tables/wiki/Guide#creation--instantiation). It's basically a recursive search.
 
 <b> Returns </b>  
-Variable name | Type | Description
------------| --------- | ---------
-PostInit_Metatable  | Metatable | similar to **Init_Metatable** but with some limitations
-
-----
-
-#### `PostInit_Metatable:GetRaw()`
-
-<b> Description </b>  
-Returns the raw table from the point entry. In this case taking the table segment of this key
-
-<b> Returns </b>  
 Variable name | Type 
 -----------| --------- 
-Raw_table  | table 
-
-#### `PostInit_Metatable:getn()`
-<b> Description </b>  
-Returns the table count (not descendant count) of the table, regardless of if this table is a dictionary, array or a mix. similar to `#Table`
-
-<b> Returns </b>  
-Variable name | Type 
------------| --------- 
-Count  | int
-
-#### `PostInit_Metatable["ValueName"]`
-
-<b> Description </b>  
-This is a special indexation, by indexing anything that's below the PostInit_Metatable it will return the value of the given ValueName. Examples can be found [here](https://github.com/VoidedBlades/Smart-Tables/wiki/Guide#creation--instantiation). It's basically a recursive search.
-
-<b> Returns </b>  
-Variable name | Type  
------------| --------- 
-PostInit_Metatable  | Metatable 
+Smart_Metatable  | Metatable
 
 ## Creation & Instantiation 
-in order to require and create a smart table simply follow the next couple steps
+in order to require and create a smart table simply follow the next couple steps.
+Firstly, lets define a random table with random values as example
+
 ```lua
-local SmartTables = require("SmartTableLocation") -- replace "SmartTableLocation" with the hierarchy reference to the table
-local Table = SmartTables.new({
+local TempTable = {
     Table445 = {
         Table21 = {
             Table2 = {
@@ -134,19 +104,38 @@ local Table = SmartTables.new({
             Value23 = 2;
         }
     }
-})
+}
 ```
+awesome, that should work for reference. Next up, create the new smart table (you can also just write out the table inside the smart table)
+```lua
+local SmartTables = require("SmartTableLocation") -- replace "SmartTableLocation" with the hierarchy reference to the table
+local Table = SmartTables.new(TempTable)
+```
+But wait... Didn't we see 2 other parameters given at `.new()`? As a matter of fact, there were. These 2 variables are optional and default to something if not filled in. They are used to determine the table as shared for all the other scripts, just as module scripts work. so how do we do that instead? Simple;
+```lua
+local SmartTables = require("SmartTableLocation") -- replace "SmartTableLocation" with the hierarchy reference to the table
+local Table = SmartTables.new(TempTable, "SomeTable", true)
+```
+that's it, you can easily call this table from a different script with
+```lua
+local SmartTables = require("SmartTableLocation") -- replace "SmartTableLocation" with the hierarchy reference to the table
+local Table = SmartTables.GetTable("SomeTable")
+```
+So, going into the functionality of what and how. We used a really, really big table and we want to get to `value` within `Secondary` and not to `value` within `table45`. This is how you easily get to that value AND are able to set it in the same way too
+```lua
+print(Table.Secondary.Value) -- outputs 256
+Table.Secondary.Value = 5
+print(Table.Table5.Value) -- outputs 5, used a different table in between to show that it replicates over just like tha
+```
+That's it. literally. in terms of optimization additions to your code eventually, please do read the documentations carefully and apply `dispose` properly where needed.
 
-That's all there is to creating it, you use it like a normal table but easier. to get to the variable `Value` you can easily just do
-```lua
-local ValueReference = Table.Value
-```
+BEWARE storing a table segment in a new variable will make a copy from that variable. you will need to dispose these separately through that variable.
 
-But what about multiple variables with different parent tables BUT with the same name? it would just pick the wrong one right? well in the example above it would pick the first one it could find that matches the criteria. However you can go to the desired value in any way you'd like. for example;
 ```lua
-local ValueReference = Table.Secondary.Value 
-```
-or
-```lua
-local ValueReference = Table.Table45.Value
+local SmartTables = require("SmartTableLocation") -- replace "SmartTableLocation" with the hierarchy reference to the table
+local Table = SmartTables.new(TempTable)
+
+local Table5 = Table.Table5
+Table = Table:Dispose()
+Table5 = Table5:Dispose()
 ```
