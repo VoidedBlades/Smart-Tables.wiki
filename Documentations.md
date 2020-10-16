@@ -53,7 +53,7 @@ Raw_table  | table
 #### `Init_Metatable:getn()`
 
 <b> Description </b>  
-Returns the child count (not descendant count) of the table, regardless of if this table is a dictionary, array or a mix.
+Returns the table count (not descendant count) of the table, regardless of if this table is a dictionary, array or a mix. similar to `#Table`
 
 <b> Returns </b>  
 Variable name | Type 
@@ -89,7 +89,7 @@ Raw_table  | table
 
 #### `PostInit_Metatable:getn()`
 <b> Description </b>  
-Returns the child count (not descendant count) of the table, regardless of if this table is a dictionary, array or a mix.
+Returns the table count (not descendant count) of the table, regardless of if this table is a dictionary, array or a mix. similar to `#Table`
 
 <b> Returns </b>  
 Variable name | Type 
