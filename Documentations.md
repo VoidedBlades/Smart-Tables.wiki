@@ -50,6 +50,16 @@ Variable name | Type
 -----------| --------- 
 Raw_table  | table 
 
+#### `Init_Metatable:getn()`
+
+<b> Description </b>  
+Returns the child count (not descendant count) of the table, regardless of if this table is a dictionary, array or a mix.
+
+<b> Returns </b>  
+Variable name | Type 
+-----------| --------- 
+Count  | int
+
 #### `Init_Metatable:Dispose()`
 
 <b> Description </b>  
@@ -76,6 +86,15 @@ Returns the raw table from the point entry. In this case taking the table segmen
 Variable name | Type 
 -----------| --------- 
 Raw_table  | table 
+
+#### `PostInit_Metatable:getn()`
+<b> Description </b>  
+Returns the child count (not descendant count) of the table, regardless of if this table is a dictionary, array or a mix.
+
+<b> Returns </b>  
+Variable name | Type 
+-----------| --------- 
+Count  | int
 
 #### `PostInit_Metatable["ValueName"]`
 
