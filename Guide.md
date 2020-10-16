@@ -83,8 +83,8 @@ Raw_table  | table
 This is a special indexation, by indexing anything that's below the PostInit_Metatable it will return the value of the given ValueName. Examples can be found [here](https://github.com/VoidedBlades/Smart-Tables/wiki/Guide#creation--instantiation). It's basically a recursive search.
 
 <b> Returns </b>  
-Variable name | Type 
------------| --------- | ---------
+Variable name | Type  
+-----------| --------- 
 PostInit_Metatable  | Metatable 
 
 ## Creation & Instantiation 
