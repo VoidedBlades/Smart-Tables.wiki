@@ -131,8 +131,6 @@ That's it. literally. in terms of optimization additions to your code eventually
 
 BEWARE storing a table segment in a new variable will make a "copy" from that variable. you will need to dispose these separately through that variable.
 
-The fun thing here is, any value adjusted copies over without any issue. however when the initial table is disposed and you remain with a copy, the copy will still live on as it's own segment!
-
 ```lua
 local SmartTables = require("SmartTableLocation") -- replace "SmartTableLocation" with the hierarchy reference to the table
 local Table = SmartTables.new(TempTable)
@@ -141,3 +139,5 @@ local Table5 = Table.Table5
 Table = Table:Dispose()
 Table5 = Table5:Dispose()
 ```
+
+The fun thing here is, any value adjusted copies over without any issue. however when the initial table is disposed and you remain with a copy, the copy will still live on as it's own segment!
