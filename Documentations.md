@@ -129,7 +129,9 @@ print(Table.Table5.Value) -- outputs 5, used a different table in between to sho
 ```
 That's it. literally. in terms of optimization additions to your code eventually, please do read the documentations carefully and apply `dispose` properly where needed.
 
-BEWARE storing a table segment in a new variable will make a copy from that variable. you will need to dispose these separately through that variable.
+BEWARE storing a table segment in a new variable will make a "copy" from that variable. you will need to dispose these separately through that variable.
+
+The fun thing here is, any value adjusted copies over without any issue. however when the initial table is disposed and you remain with a copy, the copy will still live on as it's own segment!
 
 ```lua
 local SmartTables = require("SmartTableLocation") -- replace "SmartTableLocation" with the hierarchy reference to the table
